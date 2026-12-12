@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmos Explorer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d1c;
+    color: white;
+}
+
+header {
+    padding: 22px;
+    background: #101a35;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #75baff;
+}
+
+header span {
+    color: #75baff;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    background: #111d38;
+    padding: 14px 5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #aab7d3;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+nav button.active {
+    color: #65b5ff;
+}
+
+main {
+    padding: 20px;
+    padding-bottom: 40px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    background: linear-gradient(135deg, #172c58, #351b60);
+    padding: 30px 22px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c4d3ef;
+    line-height: 1.6;
+}
+
+.hero button, .action {
+    margin-top: 18px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #65aaff;
+    color: #081326;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+h2 {
+    margin: 20px 0 15px;
+    font-size: 21px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.planet {
+    background: #121d36;
+    border: 1px solid #263858;
+    border-radius: 15px;
+    padding: 15px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.planet img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.planet h3 {
+    margin-bottom: 5px;
+}
+
+.planet p {
+    font-size: 12px;
+    color: #aab7d3;
+}
+
+.info {
+    background: #121d36;
+    border-radius: 15px;
+    padding: 20px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.info img {
+    width: 170px;
+    display: block;
+    margin: auto;
+}
+
+.back {
+    background: transparent;
+    border: 1px solid #65aaff;
+    color: #65aaff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.fact {
+    background: #152442;
+    border-left: 4px solid #65aaff;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.question {
+    background: #121d36;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: #1c2b49;
+    color: white;
+    border: 1px solid #34496e;
+    border-radius: 9px;
+    text-align: left;
+}
+
+.option:active {
+    background: #315a91;
+}
+
+#result {
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: #7586a8;
+    font-size: 12px;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ COSMOS<span> EXPLORER</span></div>
+    <div>🚀</div>
+</header>
+
+<nav>
+    <button class="active" onclick="showPage('home',this)">Início</button>
+    <button onclick="showPage('planets',this)">Planetas</button>
+    <button onclick="showPage('facts',this)">Curiosidades</button>
+    <button onclick="showPage('quiz',this)">Quiz</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <h1>Explore o Universo</h1>
+        <p>
+            Descubra os mistérios do espaço, conheça os planetas
+            e viaje pelo nosso Sistema Solar.
+        </p>
+        <button onclick="showPage('planets')">
+            Começar exploração →
+        </button>
+    </div>
+
+    <h2>Nosso Sistema Solar</h2>
+
+    <p style="color:#aab7d3;line-height:1.6">
+        O Sistema Solar é formado pelo Sol e todos os corpos
+        celestes que orbitam ao seu redor.
+    </p>
+
+    <div class="fact">
+        ☀️ O Sol concentra aproximadamente 99,8% da massa
+        de todo o Sistema Solar.
+    </div>
+
+    <h2>Destinos populares</h2>
+
+    <div class="grid">
+        <div class="planet" onclick="openPlanet(2)">
+            <img src="https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg">
+            <h3>Terra</h3>
+            <p>Nosso planeta</p>
+        </div>
+
+        <div class="planet" onclick="openPlanet(3)">
+            <img src="https://images-assets.nasa.gov/image/PIA04591/PIA04591~orig.jpg">
+            <h3>Marte</h3>
+            <p>O planeta vermelho</p>
+        </div>
+    </div>
+</section>
+
+<section id="planets" class="page">
+    <h2>Planetas do Sistema Solar</h2>
+    <p style="color:#aab7d3;margin-bottom:18px">
+        Selecione um planeta para descobrir mais.
+    </p>
+
+    <div id="planetGrid" class="grid"></div>
+</section>
+
+<section id="details" class="page">
+    <button class="back" onclick="showPage('planets')">
+        ← Voltar aos planetas
+    </button>
+    <div id="planetDetails"></div>
+</section>
+
+<section id="facts" class="page">
+    <h2>Curiosidades do Universo</h2>
+
+    <div class="fact">
+        🌌 <b>Galáxias:</b><br>
+        Existem bilhões de galáxias no universo observável.
+    </div>
+
+    <div class="fact">
+        🌞 <b>Luz solar:</b><br>
+        A luz do Sol demora aproximadamente 8 minutos e 20 segundos
+        para chegar à Terra.
+    </div>
+
+    <div class="fact">
+        🪐 <b>Saturno:</b><br>
+        Seus anéis são compostos principalmente de partículas
+        de gelo, poeira e rochas.
+    </div>
+
+    <div class="fact">
+        🌙 <b>A Lua:</b><br>
+        A Lua se afasta da Terra aproximadamente 3,8 centímetros
+        por ano.
+    </div>
+
+    <div class="fact">
+        ⭐ <b>Estrelas:</b><br>
+        As estrelas produzem energia por meio de reações
+        de fusão nuclear em seus interiores.
+    </div>
+</section>
+
+<section id="quiz" class="page">
+    <h2>Teste seus conhecimentos</h2>
+    <p style="color:#aab7d3">
+        Responda às perguntas sobre astronomia.
+    </p>
+
+    <div class="question">
+        <h3 id="question">Carregando pergunta...</h3>
+        <div id="options"></div>
+        <div id="result"></div>
+        <button class="action" id="next" onclick="nextQuestion()"
+        style="display:none">Próxima pergunta →</button>
+    </div>
+
+    <p id="score" style="margin-top:20px"></p>
+</section>
+
+</main>
+
+<footer>
+    COSMOS EXPLORER · Uma viagem pelo universo
+</footer>
+
+<script>
+
+const planets = [
+{
+name:"Mercúrio",
+type:"Planeta rochoso",
+distance:"57,9 milhões de km",
+diameter:"4.879 km",
+year:"88 dias terrestres",
+description:"Mercúrio é o menor planeta do Sistema Solar e também o mais próximo do Sol. Sua superfície possui muitas crateras.",
+image:"https://images-assets.nasa.gov/image/PIA16853/PIA16853~orig.jpg"
+},
+{
+name:"Vênus",
+type:"Planeta rochoso",
+distance:"108,2 milhões de km",
+diameter:"12.104 km",
+year:"225 dias terrestres",
+description:"Vênus é conhecido por sua atmosfera extremamente densa e por possuir a maior temperatura média entre os planetas.",
+image:"https://images-assets.nasa.gov/image/PIA00271/PIA00271~orig.jpg"
+},
+{
+name:"Terra",
+type:"Planeta rochoso",
+distance:"149,6 milhões de km",
+diameter:"12.742 km",
+year:"365 dias",
+description:"A Terra é o nosso lar. Até onde sabemos, é o único planeta conhecido que abriga vida.",
+image:"https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg"
+},
+{
+name:"Marte",
+type:"Planeta rochoso",
+distance:"227,9 milhões de km",
+diameter:"6.779 km",
+year:"687 dias terrestres",
+description:"Marte é conhecido como planeta vermelho devido à presença de óxido de ferro em sua superfície. É um dos principais alvos da exploração espacial.",
+image:"https://images-assets.nasa.gov/image/PIA04591/PIA04591~orig.jpg"
+},
+{
+name:"Júpiter",
+type:"Gigante gasoso",
+distance:"778,6 milhões de km",
+diameter:"139.820 km",
+year:"11,86 anos terrestres",
+description:"Júpiter é o maior planeta do Sistema Solar. Possui uma enorme tempestade conhecida como Grande Mancha Vermelha.",
+image:"https://images-assets.nasa.gov/image/PIA22946/PIA22946~orig.jpg"
+},
+{
+name:"Saturno",
+type:"Gigante gasoso",
+distance:"1,4 bilhão de km",
+diameter:"116.460 km",
+year:"29,4 anos terrestres",
+description:"Saturno é famoso por seu impressionante sistema de anéis, formado principalmente por gelo e fragmentos rochosos.",
+image:"https://images-assets.nasa.gov/image/PIA01364/PIA01364~orig.jpg"
+},
+{
+name:"Urano",
+type:"Gigante de gelo",
+distance:"2,9 bilhões de km",
+diameter:"50.724 km",
+year:"84 anos terrestres",
+description:"Urano possui uma característica curiosa: seu eixo de rotação é extremamente inclinado, fazendo com que pareça girar de lado.",
+image:"https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg"
+},
+{
+name:"Netuno",
+type:"Gigante de gelo",
+distance:"4,5 bilhões de km",
+diameter:"49.244 km",
+year:"165 anos terrestres",
+description:"Netuno é o planeta mais distante do Sol e apresenta ventos extremamente rápidos em sua atmosfera.",
+image:"https://images-assets.nasa.gov/image/PIA01492/PIA01492~orig.jpg"
+}
+];
+
+function showPage(id,button) {
+    document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(b=>{
+        b.classList.remove('active');
+    });
+
+    if(button) button.classList.add('active');
+    else {
+        const index = ['home','planets','facts','quiz'].indexOf(id);
+        if(index >= 0) document.querySelectorAll('nav button')[index].classList.add('active');
+    }
+
+    window.scrollTo(0,0);
+}
+
+function loadPlanets() {
+    const grid = document.getElementById('planetGrid');
+
+    grid.innerHTML = planets.map((p,i)=>`
+        <div class="planet" onclick="openPlanet(${i})">
+            <img src="${p.image}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p>${p.type}</p>
+        </div>
+    `).join('');
+}
+
+function openPlanet(index) {
+    const p = planets[index];
+
+    document.getElementById('planetDetails').innerHTML = `
+        <div class="info">
+            <img src="${p.image}" alt="${p.name}">
+            <h1 style="text-align:center;margin:15px">${p.name}</h1>
+            <p style="color:#65b5ff;text-align:center">${p.type}</p>
+            <p style="margin-top:20px">${p.description}</p>
+            <h3 style="margin-top:20px">Informações</h3>
+            <p><b>Distância do Sol:</b> ${p.distance}</p>
+            <p><b>Diâmetro:</b> ${p.diameter}</p>
+            <p><b>Duração do ano:</b> ${p.year}</p>
+        </div>
+    `;
+
+    showPage('details');
+}
+
+const questions = [
+{
+q:"Qual é o maior planeta do Sistema Solar?",
+a:["Terra","Júpiter","Saturno","Netuno"],
+correct:1
+},
+{
+q:"Qual planeta é conhecido como planeta vermelho?",
+a:["Marte","Vênus","Mercúrio","Urano"],
+correct:0
+},
+{
+q:"Qual é a estrela do nosso Sistema Solar?",
+a:["Sirius","Polaris","Sol","Vega"],
+correct:2
+},
+{
+q:"Qual planeta possui os anéis mais conhecidos?",
+a:["Netuno","Saturno","Terra","Marte"],
+correct:1
+},
+{
+q:"Qual é o planeta mais próximo do Sol?",
+a:["Vênus","Terra","Marte","Mercúrio"],
+correct:3
+}
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function loadQuestion() {
+    answered = false;
+    const q = questions[current];
+
+    document.getElementById('question').textContent =
+        `Pergunta ${current+1}: ${q.q}`;
+
+    document.getElementById('result').textContent = '';
+    document.getElementById('next').style.display = 'none';
+
+    document.getElementById('options').innerHTML =
+        q.a.map((answer,i)=>`
+            <button class="option" onclick="answer(${i})">
+                ${answer}
+            </button>
+        `).join('');
+
+    document.getElementById('score').textContent =
+        `Pontuação: ${points} pontos`;
+}
+
+function answer(index) {
+    if(answered) return;
+    answered = true;
+
+    const correct = questions[current].correct;
+
+    if(index === correct) {
+        points++;
+        document.getElementById('result').textContent =
+            '✓ Resposta correta! Muito bem!';
+    } else {
+        document.getElementById('result').textContent =
+            '✗ Resposta incorreta. A resposta era: ' +
+            questions[current].a[correct];
+    }
+
+    document.querySelectorAll('.option').forEach(b=>{
+        b.disabled = true;
+    });
+
+    document.getElementById('next').style.display = 'block';
+    document.getElementById('score').textContent =
+        `Pontuação: ${points} pontos`;
+}
+
+function nextQuestion() {
+    current++;
+
+    if(current >= questions.length) {
+        document.getElementById('question').textContent =
+            'Quiz finalizado!';
+
+        document.getElementById('options').innerHTML = '';
+        document.getElementById('result').textContent =
+            `Você acertou ${points} de ${questions.length} perguntas!`;
+
+        document.getElementById('next').textContent = 'Jogar novamente';
+        document.getElementById('next').onclick = restartQuiz;
+        return;
+    }
+
+    loadQuestion();
+}
+
+function restartQuiz() {
+    current = 0;
+    points = 0;
+
+    document.getElementById('next').textContent = 'Próxima pergunta →';
+    document.getElementById('next').onclick = nextQuestion;
+
+    loadQuestion();
+}
+
+loadPlanets();
+loadQuestion();
+
+</script>
+</body>
+</html>
